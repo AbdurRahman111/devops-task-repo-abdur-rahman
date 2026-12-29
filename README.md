@@ -153,6 +153,8 @@ Images are tagged `<VERSION>.<run number>` and `sha-<commit>`. `latest` is not u
 
 No repository secrets are needed: GHCR uses the built-in `GITHUB_TOKEN` and AWS uses OIDC. The GHCR package must be public so EC2 can pull it.
 
+Pipeline evidence: [workflow runs](docs/screenshots/01-actions-overview.png), [CI checks on a pull request](docs/screenshots/03-ci-checks.png), [first CD run, before the infrastructure existed (deploy skipped)](docs/screenshots/02-cd-run.png), [image tags in GHCR](docs/screenshots/04-ghcr-tags.png).
+
 ## 5. Terraform (AWS)
 
 ```powershell
@@ -181,10 +183,10 @@ Evidence (resources were destroyed afterwards):
 | | |
 |---|---|
 | Plan | [05-terraform-plan.png](docs/screenshots/05-terraform-plan.png) |
+| Apply | [06-terraform-apply.png](docs/screenshots/06-terraform-apply.png) |
 | Health check on EC2 | [07-ec2-health.png](docs/screenshots/07-ec2-health.png) |
 | CD deploy run | [08-cd-deploy.png](docs/screenshots/08-cd-deploy.png) |
-| CloudWatch logs | [09-cloudwatch-logs.png](docs/screenshots/09-cloudwatch-logs.png) |
-| Log retention | [10-log-retention.png](docs/screenshots/10-log-retention.png) |
+| CloudWatch log group, 1 month retention | [09-cloudwatch-logs.png](docs/screenshots/09-cloudwatch-logs.png) |
 | Destroy | [destroy.png](docs/screenshots/destroy.png) |
 
 Apply result: `Apply complete! Resources: 11 added, 0 changed, 0 destroyed.`
