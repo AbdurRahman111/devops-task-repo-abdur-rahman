@@ -46,3 +46,12 @@ def test_errors_are_counted(app, client):
     assert client.get("/boom").status_code == 500
     body = client.get("/metrics").text
     assert 'http_errors_total{method="GET",path="/boom"} 1.0' in body
+
+
+def test_error_endpoint_is_off_by_default(client):
+    assert client.get("/simulate-error").status_code == 404
+
+
+def test_error_endpoint_when_enabled():
+    settings = Settings(8080, "INFO", "test", "9.9.9", error_endpoint=True)
+    assert TestClient(create_app(settings)).get("/simulate-error").status_code == 500

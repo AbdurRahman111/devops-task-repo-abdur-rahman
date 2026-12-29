@@ -9,6 +9,7 @@ class Settings:
     log_level: str
     environment: str
     version: str
+    error_endpoint: bool = False
 
 
 def load_settings() -> Settings:
@@ -17,4 +18,5 @@ def load_settings() -> Settings:
         log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
         environment=os.getenv("ENVIRONMENT", "local"),
         version=os.getenv("APP_VERSION", "0.1.0"),
+        error_endpoint=os.getenv("ENABLE_ERROR_ENDPOINT", "false").lower() == "true",
     )

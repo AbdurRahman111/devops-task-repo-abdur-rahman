@@ -85,4 +85,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def metrics():
         return Response(generate_latest(registry), media_type=CONTENT_TYPE_LATEST)
 
+    # Off by default. Enabled only in the local monitoring demo to create an error spike.
+    if settings.error_endpoint:
+        @app.get("/simulate-error")
+        def simulate_error():
+            raise RuntimeError("simulated failure")
+
     return app
