@@ -1,0 +1,9 @@
+[Unit]
+Description=Host health check
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/system_health.sh --log /var/log/devops-task/health_log.txt
+LogsDirectory=devops-task
+# A warning is a result, not a failed unit. Critical (2) and errors (3) do fail it.
+SuccessExitStatus=1
