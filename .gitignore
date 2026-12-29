@@ -6,3 +6,9 @@ coverage.xml
 .pytest_cache/
 .ruff_cache/
 .env
+
+# Terraform (commit .terraform.lock.hcl, never state or plans)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
